@@ -1,0 +1,23 @@
+{
+  "extensionDescription": {
+    "message": "Fügt jeder Nachrichtenkarte in der Kartenansicht von Thunderbird einen Löschen-Button hinzu."
+  },
+  "deleteButtonLabel": {
+    "message": "Nachricht löschen"
+  },
+  "optionsTitle": {
+    "message": "Cards View Delete Button — Einstellungen"
+  },
+  "positionLegend": {
+    "message": "Position des Löschen-Buttons"
+  },
+  "positionRow1": {
+    "message": "Zeile 1 — rechts neben dem Datum"
+  },
+  "positionRow2": {
+    "message": "Zeile 2 — am Ende der Betreffzeile"
+  },
+  "positionRow3": {
+    "message": "Zeile 3 — unten in der Karte"
+  }
+}

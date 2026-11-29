@@ -1,0 +1,23 @@
+{
+  "extensionDescription": {
+    "message": "Adds a delete (trash) button to each message card in Thunderbird's Cards View."
+  },
+  "deleteButtonLabel": {
+    "message": "Delete message"
+  },
+  "optionsTitle": {
+    "message": "Cards View Delete Button — Options"
+  },
+  "positionLegend": {
+    "message": "Position of the delete button"
+  },
+  "positionRow1": {
+    "message": "Row 1 — right of the date"
+  },
+  "positionRow2": {
+    "message": "Row 2 — end of the subject line"
+  },
+  "positionRow3": {
+    "message": "Row 3 — bottom of the card"
+  }
+}

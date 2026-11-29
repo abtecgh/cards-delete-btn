@@ -1,6 +1,6 @@
 # Cards View Delete Button — Thunderbird Extension
 
-Adds a 🗑 delete button to each message card in Thunderbird's **Cards View**, so you can delete emails without selecting them first or reaching for the keyboard.
+Adds a delete (trash) button to each message card in Thunderbird's **Cards View**, so you can delete emails without selecting them first or reaching for the keyboard.
 
 ![Cards View Delete Button in action](screenshot.png)
 
@@ -10,10 +10,16 @@ Thunderbird's Cards View (the modern card-style message list) has no quick-delet
 
 ## Features
 
-- 🗑 Trash icon appears on every card in Cards View
-- Click it to instantly move that message to Trash
-- Works on any card regardless of which one is currently selected
-- Gray by default, turns red on hover
+- Trash button on every card in Cards View — click it to move that message to the Trash
+- Works on any card, regardless of which one is selected; the selection is not changed
+- Undo with `Ctrl+Z`
+- Uses Thunderbird's own trash icon, follows the light/dark theme, turns red on hover
+- Configurable position (options page: **Add-ons → Cards View Delete Button → … → Options**):
+  - Row 1 — right of the date (default)
+  - Row 2 — end of the subject line
+  - Row 3 — bottom of the card
+- Changes apply immediately; disabling the add-on removes all buttons without a restart
+- English and German UI
 
 ## Requirements
 
@@ -39,7 +45,7 @@ Thunderbird's Cards View (the modern card-style message list) has no quick-delet
 5. Confirm the installation warning (the extension needs elevated privileges to modify Thunderbird's UI)
 6. Restart Thunderbird
 
-The trash icon will appear on all cards automatically.
+The trash button will appear on all cards automatically.
 
 ## ⚠️ Compatibility warning
 
@@ -50,15 +56,21 @@ This extension accesses Thunderbird's internal APIs (`gDBView`, `ExtensionSuppor
 
 ## How it works
 
-The extension injects a button into each `[is='thread-card']` element inside Thunderbird's `about:3pane` sub-document. When clicked, it reads the card's row index from the `gDBView` object and issues a `cmd_delete` command for that specific message — bypassing the need to change the current selection.
+An Experiment API (`api/parent.js`) watches every Thunderbird main window, finds the `about:3pane` document and adds a button to each `[is='thread-card']` element (a `MutationObserver` covers cards created while scrolling). On click it reads the card's row index, gets the message header from `gDBView` and calls `folder.deleteMessages()` with undo enabled. When the add-on is disabled, updated or removed, all buttons, styles and observers are removed again.
+
+The position setting is stored with `browser.storage.local`; the background script forwards changes to the Experiment API.
 
 ## Building from source
 
+Requires Python 3:
+
 ```
-git clone https://github.com/YOUR_USERNAME/cards-delete-btn
+git clone https://github.com/abtecgh/cards-delete-btn
 cd cards-delete-btn
-zip -r cards-delete-btn.xpi manifest.json background.js api/
+python build.py
 ```
+
+This creates `cards-delete-btn-v<version>.xpi`.
 
 ## License
 
@@ -67,3 +79,5 @@ MIT — do whatever you want with it.
 ## Contributing
 
 Pull requests welcome. The main area that needs work is making the delete more robust when `gDBView` is not available (e.g. during folder loading).
+
+The trash icon is taken from Thunderbird (`mail/themes/shared/mail/icons/new/compact/trash.svg`, MPL 2.0).
