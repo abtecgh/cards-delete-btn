@@ -1,0 +1,26 @@
+:root {
+  color-scheme: light dark;
+}
+
+body {
+  font: message-box;
+  margin: 0;
+  padding: 16px;
+}
+
+fieldset {
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+
+legend {
+  font-weight: 600;
+  margin-block-end: 8px;
+  padding: 0;
+}
+
+label {
+  display: block;
+  margin-block: 6px;
+}

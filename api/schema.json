@@ -8,7 +8,27 @@
         "type": "function",
         "description": "Injects delete button script into all mail:3pane windows",
         "async": true,
-        "parameters": []
+        "parameters": [
+          {
+            "name": "position",
+            "type": "integer",
+            "optional": true,
+            "description": "Card row in which the button is shown (1, 2 or 3)"
+          }
+        ]
+      },
+      {
+        "name": "setPosition",
+        "type": "function",
+        "description": "Moves all delete buttons to the given card row",
+        "async": true,
+        "parameters": [
+          {
+            "name": "position",
+            "type": "integer",
+            "description": "Card row in which the button is shown (1, 2 or 3)"
+          }
+        ]
       }
     ]
   }

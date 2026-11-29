@@ -3,13 +3,21 @@
 /**
  * Cards View Delete Button — background script
  *
- * Calls the Experiment API to inject the delete button into all open and
- * future mail:3pane windows.
+ * Starts the Experiment API with the stored settings and forwards later
+ * setting changes from the options page.
+ *
+ * Runs on every background start (Thunderbird start, install, update and
+ * re-enable), so no runtime.onStartup / onInstalled listeners are needed.
  */
 
-async function init() {
-  await browser.cardsDelete.inject();
-}
+const DEFAULTS = { position: 1 };
 
-browser.runtime.onStartup.addListener(init);
-browser.runtime.onInstalled.addListener(init);
+browser.storage.local.get(DEFAULTS)
+  .then(({ position }) => browser.cardsDelete.inject(position))
+  .catch(error => console.error("Cards View Delete Button: init failed", error));
+
+browser.storage.onChanged.addListener((changes, area) => {
+  if (area === "local" && "position" in changes) {
+    browser.cardsDelete.setPosition(changes.position.newValue ?? DEFAULTS.position);
+  }
+});

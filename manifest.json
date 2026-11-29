@@ -1,15 +1,28 @@
 {
   "manifest_version": 2,
   "name": "Cards View Delete Button",
-  "version": "1.0.2",
-  "description": "Adds a delete (trash) button to each message card in Thunderbird's Cards View.",
+  "version": "1.2.0",
+  "description": "__MSG_extensionDescription__",
+  "default_locale": "en",
   "author": "Aleš Agič",
-  "homepage_url": "https://github.com/YOUR_USERNAME/cards-delete-btn",
-  "applications": {
+  "homepage_url": "https://github.com/abtecgh/cards-delete-btn",
+  "browser_specific_settings": {
     "gecko": {
       "id": "cards-delete-btn@abtec.si",
       "strict_min_version": "115.0"
     }
+  },
+  "permissions": ["storage"],
+  "icons": {
+    "48": "icon.svg",
+    "96": "icon.svg"
+  },
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
   },
   "experiment_apis": {
     "cardsDelete": {
@@ -20,12 +33,5 @@
         "paths": [["cardsDelete"]]
       }
     }
-  },
-  "background": {
-    "scripts": ["background.js"]
-  },
-  "icons": {
-    "48": "icon48.png",
-    "96": "icon96.png"
   }
 }
